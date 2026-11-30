@@ -1,0 +1,78 @@
+{
+  "dataset": "VisDrone2019-MOT-val",
+  "dataset_source": "https://github.com/VisDrone/VisDrone-Dataset",
+  "license": "Official repository README does not state a license. Community dataset cards report CC BY-NC-SA 3.0; use for non-commercial research only, cite VisDrone, and verify the current terms with authors before redistribution or commercial use.",
+  "frame_count": 160,
+  "video_count": 4,
+  "ground_truth_source": "human annotations from official VisDrone MOT validation split",
+  "annotation_profile": {
+    "person_instances": 4966,
+    "small_under_32px": 2013,
+    "tiny_under_16px": 150,
+    "occluded_instances": 3184,
+    "truncated_instances": 225
+  },
+  "confidence_threshold": 0.25,
+  "iou_threshold": 0.5,
+  "original_resolution_preserved": true,
+  "modes": {
+    "standard": {
+      "confidence_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "true_positives": 942,
+      "false_positives": 247,
+      "false_negatives": 4024,
+      "precision": 0.7922624053826746,
+      "recall": 0.1896898912605719,
+      "f1": 0.30609260763606827,
+      "map50": 0.3954281795320139,
+      "identity_switches": 20,
+      "tracking_stability_pct": 97.38562091503267,
+      "matched_gt_frame_recall_pct": 16.149818767619816,
+      "track_fragmentations": 30,
+      "idf1": 0.24107292539815592,
+      "gt_instances": 4966,
+      "matched_instances": 802,
+      "mean_inference_ms": 91.38391766318819,
+      "p50_inference_ms": 57.61364600039087,
+      "p95_inference_ms": 230.75204613996888,
+      "fps": 10.942844491365312,
+      "peak_process_rss_mb": 328.0,
+      "frames": 160
+    },
+    "enhanced": {
+      "confidence_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "true_positives": 2163,
+      "false_positives": 1038,
+      "false_negatives": 2803,
+      "precision": 0.6757263355201499,
+      "recall": 0.4355618203785743,
+      "f1": 0.5296926656054856,
+      "map50": 0.36861959781737524,
+      "identity_switches": 73,
+      "tracking_stability_pct": 96.55822725129656,
+      "matched_gt_frame_recall_pct": 44.744260974627466,
+      "track_fragmentations": 99,
+      "idf1": 0.4360178162995064,
+      "gt_instances": 4966,
+      "matched_instances": 2222,
+      "mean_inference_ms": 2261.7656445187095,
+      "p50_inference_ms": 986.1943540017819,
+      "p95_inference_ms": 5799.447276469429,
+      "fps": 0.4421324563061856,
+      "peak_process_rss_mb": 375.3,
+      "frames": 160
+    }
+  },
+  "runtime": {
+    "device": "cpu",
+    "mps_probe": {
+      "built": true,
+      "available": true,
+      "reason": null
+    },
+    "model": "YOLO26n / existing weights",
+    "fine_tuning": false
+  }
+}

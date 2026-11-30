@@ -1,0 +1,42 @@
+{
+  "mission_id": "AER-645F7B60",
+  "generated_at": "2026-11-30T21:13:41Z",
+  "source_video": "search.mp4",
+  "telemetry_source": "simulated",
+  "detections": 73,
+  "survivor_candidates": [
+    {
+      "id": "S-04",
+      "confidence": 0.587,
+      "timestamp_s": 2.753,
+      "north_m": -25.9,
+      "east_m": 23.7,
+      "uncertainty_m": 1.1,
+      "coordinate_source": "simulated telemetry projection",
+      "evidence": "/replay/evidence/evidence-645f7b60-2.8s.jpg"
+    },
+    {
+      "id": "S-09",
+      "confidence": 0.778,
+      "timestamp_s": 15.015,
+      "north_m": 17.8,
+      "east_m": -31.6,
+      "uncertainty_m": 1.1,
+      "coordinate_source": "simulated telemetry projection",
+      "evidence": "/replay/evidence/evidence-645f7b60-15.0s.jpg"
+    }
+  ],
+  "metrics": {
+    "detections": 73,
+    "unique_tracks": 4,
+    "track_stability_pct": 50.0,
+    "mean_inference_ms": 171.34,
+    "p95_inference_ms": 407.11,
+    "inference_fps": 5.84,
+    "peak_process_rss_mb": 648.6,
+    "accuracy_note": "Detection accuracy requires independently annotated footage; the legacy rendered demo is excluded."
+  },
+  "evaluation": "Not scored: independently verified labels were not provided.",
+  "localization": "Nadir-camera ray/ground-plane intersection with first-order uncertainty propagation; coordinates use simulated telemetry and are not GPS measurements.",
+  "hosting_note": "Saved analysis replay. New inference requires the native FastAPI backend."
+}

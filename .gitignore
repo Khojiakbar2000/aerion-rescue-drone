@@ -44,3 +44,6 @@ demo/linkedin/*.mp4
 !aerion/media/preview-runs.json
 !aerion/artifacts/run-645f7b60.json
 !aerion/artifacts/run-3d872773.json
+
+# Vercel local linkage and build caches
+.vercel/

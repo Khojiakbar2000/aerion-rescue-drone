@@ -1,0 +1,162 @@
+[
+  {
+    "id": "1bd084cc",
+    "date": "2026-11-30",
+    "mode": "standard",
+    "video": "search.mp4",
+    "candidates": 25,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "28bde633",
+    "date": "2026-11-30",
+    "mode": "standard",
+    "video": "search.mp4",
+    "candidates": 5,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "2d0b6cfc",
+    "date": "2026-11-30",
+    "mode": "standard",
+    "video": "search.mp4",
+    "candidates": 5,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "3d872773",
+    "date": "2026-11-30",
+    "mode": "enhanced",
+    "video": "search.mp4",
+    "candidates": 10,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "3f095735",
+    "date": "2026-11-30",
+    "mode": "enhanced",
+    "video": "search.mp4",
+    "candidates": 33,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "437cb9a8",
+    "date": "2026-11-30",
+    "mode": "standard",
+    "video": "sage_uav_camera_view.mp4",
+    "candidates": 5,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "5e34f977",
+    "date": "2026-11-30",
+    "mode": "standard",
+    "video": "search.mp4",
+    "candidates": 25,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "6398b69c",
+    "date": "2026-11-30",
+    "mode": "enhanced",
+    "video": "sage_uav_camera_view.mp4",
+    "candidates": 98,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "645f7b60",
+    "date": "2026-11-30",
+    "mode": "standard",
+    "video": "search.mp4",
+    "candidates": 4,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "846c8a8e",
+    "date": "2026-11-30",
+    "mode": "enhanced",
+    "video": "search.mp4",
+    "candidates": 12,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "94d0ed79",
+    "date": "2026-11-30",
+    "mode": "standard",
+    "video": "search.mp4",
+    "candidates": 5,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "972e26a3",
+    "date": "2026-11-30",
+    "mode": "enhanced",
+    "video": "sage_uav_camera_view.mp4",
+    "candidates": 12,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "b259c453",
+    "date": "2026-11-30",
+    "mode": "standard",
+    "video": "sage_uav_camera_view.mp4",
+    "candidates": 110,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "b4f374f2",
+    "date": "2026-11-30",
+    "mode": "standard",
+    "video": "sage_uav_camera_view.mp4",
+    "candidates": 143,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "b886afa3",
+    "date": "2026-11-30",
+    "mode": "enhanced",
+    "video": "search.mp4",
+    "candidates": 12,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "c52e9f30",
+    "date": "2026-11-30",
+    "mode": "standard",
+    "video": "search.mp4",
+    "candidates": 5,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "e2a10a84",
+    "date": "2026-11-30",
+    "mode": "enhanced",
+    "video": "sage_uav_camera_view.mp4",
+    "candidates": 4,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "ec9d445c",
+    "date": "2026-11-30",
+    "mode": "standard",
+    "video": "search.mp4",
+    "candidates": 16,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "f84797ad",
+    "date": "2026-11-30",
+    "mode": "standard",
+    "video": "search.mp4",
+    "candidates": 5,
+    "dateSource": "file creation time"
+  },
+  {
+    "id": "f8d8ad21",
+    "date": "2026-11-30",
+    "mode": "standard",
+    "video": "search.mp4",
+    "candidates": 16,
+    "dateSource": "file creation time"
+  }
+]
