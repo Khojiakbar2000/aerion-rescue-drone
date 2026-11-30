@@ -1,0 +1,102 @@
+{
+  "mission_id": "AER-3D872773",
+  "generated_at": "2026-11-30T21:13:49Z",
+  "source_video": "search.mp4",
+  "telemetry_source": "simulated",
+  "detections": 165,
+  "survivor_candidates": [
+    {
+      "id": "S-01",
+      "confidence": 0.861,
+      "timestamp_s": 1.501,
+      "north_m": -26.0,
+      "east_m": 0.4,
+      "uncertainty_m": 1.1,
+      "coordinate_source": "simulated telemetry projection",
+      "evidence": "/replay/evidence/evidence-3d872773-1.5s.jpg"
+    },
+    {
+      "id": "S-02",
+      "confidence": 0.781,
+      "timestamp_s": 0.5,
+      "north_m": -24.4,
+      "east_m": -19.4,
+      "uncertainty_m": 1.1,
+      "coordinate_source": "simulated telemetry projection",
+      "evidence": "/replay/evidence/evidence-3d872773-0.5s.jpg"
+    },
+    {
+      "id": "S-06",
+      "confidence": 0.829,
+      "timestamp_s": 9.76,
+      "north_m": -4.4,
+      "east_m": 14.3,
+      "uncertainty_m": 1.1,
+      "coordinate_source": "simulated telemetry projection",
+      "evidence": "/replay/evidence/evidence-3d872773-9.8s.jpg"
+    },
+    {
+      "id": "S-09",
+      "confidence": 0.781,
+      "timestamp_s": 7.758,
+      "north_m": -4.1,
+      "east_m": -22.3,
+      "uncertainty_m": 1.1,
+      "coordinate_source": "simulated telemetry projection",
+      "evidence": "/replay/evidence/evidence-3d872773-7.8s.jpg"
+    },
+    {
+      "id": "S-10",
+      "confidence": 0.893,
+      "timestamp_s": 16.767,
+      "north_m": 18.5,
+      "east_m": 0.5,
+      "uncertainty_m": 1.2,
+      "coordinate_source": "simulated telemetry projection",
+      "evidence": "/replay/evidence/evidence-3d872773-16.8s.jpg"
+    },
+    {
+      "id": "S-12",
+      "confidence": 0.861,
+      "timestamp_s": 17.267,
+      "north_m": 20.3,
+      "east_m": 13.4,
+      "uncertainty_m": 1.1,
+      "coordinate_source": "simulated telemetry projection",
+      "evidence": "/replay/evidence/evidence-3d872773-17.3s.jpg"
+    },
+    {
+      "id": "S-16",
+      "confidence": 0.738,
+      "timestamp_s": 17.267,
+      "north_m": 20.2,
+      "east_m": 13.3,
+      "uncertainty_m": 1.1,
+      "coordinate_source": "simulated telemetry projection",
+      "evidence": "/replay/evidence/evidence-3d872773-17.3s.jpg"
+    },
+    {
+      "id": "S-17",
+      "confidence": 0.869,
+      "timestamp_s": 18.018,
+      "north_m": 18.8,
+      "east_m": 25.2,
+      "uncertainty_m": 1.2,
+      "coordinate_source": "simulated telemetry projection",
+      "evidence": "/replay/evidence/evidence-3d872773-18.0s.jpg"
+    }
+  ],
+  "metrics": {
+    "detections": 165,
+    "unique_tracks": 10,
+    "track_stability_pct": 80.0,
+    "mean_inference_ms": 1830.61,
+    "p95_inference_ms": 4488.53,
+    "inference_fps": 0.55,
+    "peak_process_rss_mb": 667.0,
+    "accuracy_note": "Detection accuracy requires independently annotated footage; the legacy rendered demo is excluded."
+  },
+  "evaluation": "Not scored: independently verified labels were not provided.",
+  "localization": "Nadir-camera ray/ground-plane intersection with first-order uncertainty propagation; coordinates use simulated telemetry and are not GPS measurements.",
+  "hosting_note": "Saved analysis replay. New inference requires the native FastAPI backend."
+}

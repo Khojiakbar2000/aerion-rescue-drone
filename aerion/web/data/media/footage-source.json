@@ -1,0 +1,22 @@
+{
+  "dataset": "Pexels wooded-trail search scenario",
+  "title": "A Couple Hiking",
+  "creator": "ArtHouse Studio",
+  "source_url": "https://www.pexels.com/video/a-couple-hiking-4590596/",
+  "download_url": "https://videos.pexels.com/video-files/4590596/4590596-uhd_3840_2160_24fps.mp4",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "license_verified": "2026-12-01",
+  "sha256": "f4f5e196f6c154ca061b9c362cb9cbb5fa9a782c8365a3fbbfa319b706d80662",
+  "duration_s": 21.855167,
+  "width": 3840,
+  "height": 2160,
+  "fps": 23.976023976023978,
+  "encoding": "Original H.264 video, no resizing, no detection overlays, no generated content",
+  "telemetry_source": "simulated",
+  "limitations": [
+    "Recreational hikers, not actual survivors or a rescue incident. No endorsement implied.",
+    "Oblique camera view; configured nadir localization and telemetry are simulated, not calibrated to this footage.",
+    "No independently annotated ground truth for this clip; existing VisDrone evaluation remains separate."
+  ]
+}

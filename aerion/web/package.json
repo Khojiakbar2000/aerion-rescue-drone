@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "prebuild": "node scripts/verify-replay.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

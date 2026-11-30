@@ -3,6 +3,7 @@ import path from 'node:path';
 import {MissionRecord,summarizeActivity} from '../../../lib/mission-activity';
 export const dynamic='force-dynamic';
 export async function GET(){
+ if(process.env.VERCEL){try{const records=JSON.parse(await readFile(path.join(process.cwd(),"data/activity-records.json"),"utf8"));return Response.json({...summarizeActivity(records),excludedRecords:0},{headers:{"Cache-Control":"no-store"}})}catch{return Response.json({error:"Published mission history unavailable"},{status:503})}}
  const directory=path.resolve(process.cwd(),'../artifacts');let names:string[];
  try{names=await readdir(directory)}catch(error){if((error as NodeJS.ErrnoException).code==='ENOENT')return Response.json({...summarizeActivity([]),excludedRecords:0},{headers:{'Cache-Control':'no-store'}});return Response.json({error:'Stored mission records could not be read'},{status:503})}
  const records:MissionRecord[]=[];let excludedRecords=0;

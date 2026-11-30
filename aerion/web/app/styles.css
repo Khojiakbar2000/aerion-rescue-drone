@@ -22,3 +22,4 @@ body{font-size:13px;-webkit-font-smoothing:antialiased}button,.button{background
 @keyframes aerial-scan{from{transform:translateY(-96%)}to{transform:translateY(0)}}
 @media(max-width:600px){.scan-effect{bottom:34px}.scan-label{padding:7px 11px;font-size:10px;bottom:2%}.scan-caption{font-size:8px}.scan-field,.scan-corners{bottom:23%}}
 @media(prefers-reduced-motion:reduce){.scan-sweep{animation:none;transform:translateY(-45%);will-change:auto}}
+.button[aria-disabled=true]{opacity:.55;cursor:not-allowed}
