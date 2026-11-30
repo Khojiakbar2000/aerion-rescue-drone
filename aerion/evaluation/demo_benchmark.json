@@ -1,0 +1,8 @@
+{
+  "status": "retired_invalid_accuracy_sample",
+  "accuracy_metrics_valid": false,
+  "source_video": "demo/sage_uav_camera_view.mp4",
+  "reason": "The rendered simulator video already contains model-generated detection boxes; the three-frame labels are not independent ground truth.",
+  "historical_numbers_removed": true,
+  "replacement": "Use the human-annotated, multi-sequence evaluation described in DATASETS.md and visdrone_mot_val_160.json when generated locally."
+}

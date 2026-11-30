@@ -20,5 +20,27 @@ results/raw/*/*.mp4
 docs/private/
 !models/yolo/yolo26n.pt
 
+# AERION local environments and generated footage artifacts
+aerion/api/.venv/
+aerion/api/__pycache__/
+aerion/api/app/__pycache__/
+aerion/api/.pytest_cache/
+aerion/web/node_modules/
+aerion/web/.next/
+*.tsbuildinfo
+aerion/media/*
+!aerion/media/.gitkeep
+aerion/artifacts/*
+!aerion/artifacts/.gitkeep
+aerion/evaluation/local/
+
 # the 1080p social-media video is large; regenerate with scripts/render_showcase.py + scripts/tools/encode_social.py
 demo/linkedin/*.mp4
+
+# Licensed application example and its actual, reproducible inference cache
+!aerion/media/search.mp4
+!aerion/media/footage-source.json
+!aerion/media/ATTRIBUTION.md
+!aerion/media/preview-runs.json
+!aerion/artifacts/run-645f7b60.json
+!aerion/artifacts/run-3d872773.json
