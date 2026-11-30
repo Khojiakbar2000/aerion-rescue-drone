@@ -1,0 +1,36 @@
+{
+  "source_sha256": "f4f5e196f6c154ca061b9c362cb9cbb5fa9a782c8365a3fbbfa319b706d80662",
+  "confidence": 0.25,
+  "stride": 6,
+  "note": "Detection counts are frame observations, not unique people. Track IDs fragment and occasional duplicate tracks occur. No accuracy ground truth is supplied for this clip.",
+  "modes": {
+    "standard": {
+      "run_id": "645f7b60",
+      "sampled_frames": 88,
+      "metrics": {
+        "detections": 73,
+        "unique_tracks": 4,
+        "track_stability_pct": 50.0,
+        "mean_inference_ms": 171.34,
+        "p95_inference_ms": 407.11,
+        "inference_fps": 5.84,
+        "peak_process_rss_mb": 648.6,
+        "accuracy_note": "Detection accuracy requires independently annotated footage; the legacy rendered demo is excluded."
+      }
+    },
+    "enhanced": {
+      "run_id": "3d872773",
+      "sampled_frames": 88,
+      "metrics": {
+        "detections": 165,
+        "unique_tracks": 10,
+        "track_stability_pct": 80.0,
+        "mean_inference_ms": 1830.61,
+        "p95_inference_ms": 4488.53,
+        "inference_fps": 0.55,
+        "peak_process_rss_mb": 667.0,
+        "accuracy_note": "Detection accuracy requires independently annotated footage; the legacy rendered demo is excluded."
+      }
+    }
+  }
+}

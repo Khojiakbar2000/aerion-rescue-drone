@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {summarizeActivity} from '../lib/mission-activity.ts';
+const now=new Date('2026-12-01T12:00:00Z');
+const run=(id,date,candidates=2)=>({id,date,candidates,mode:'standard',video:'clip.mp4',dateSource:'mission timestamp'});
+test('empty history stays empty across the full year',()=>{const d=summarizeActivity([],now);assert.equal(d.days.length,365);assert.equal(d.totalMissions,0);assert.equal(d.currentStreak,0);assert.ok(d.days.every(d=>d.count===0))});
+test('deduplicates run IDs, groups same day and excludes out-of-window dates',()=>{const d=summarizeActivity([run('a','2026-12-01'),run('a','2026-12-01'),run('b','2026-12-01',3),run('c','2024-01-01'),run('d','2026-12-02')],now);assert.equal(d.totalMissions,2);assert.equal(d.totalCandidates,5);assert.equal(d.days.at(-1).count,2)});
+test('yesterday keeps the current streak alive; gaps break it',()=>{const records=['2026-11-28','2026-11-29','2026-11-30'].map((d,i)=>run(String(i),d));assert.equal(summarizeActivity(records,now).currentStreak,3);assert.equal(summarizeActivity(records,new Date('2026-12-02')).currentStreak,0)});
+test('longest streak differs from current and is measured in days, not runs',()=>{const records=['2026-11-20','2026-11-21','2026-11-22','2026-12-01','2026-12-01'].map((d,i)=>run(String(i),d));const d=summarizeActivity(records,now);assert.equal(d.longestStreak,3);assert.equal(d.currentStreak,1)});
+test('UTC boundary assigns today from UTC rather than local offset',()=>{const d=summarizeActivity([run('a','2026-11-30')],new Date('2026-12-01T01:00:00+09:00'));assert.equal(d.today,'2026-11-30');assert.equal(d.currentStreak,1)});
