@@ -12,8 +12,10 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 from . import pipeline
+from .images import router as image_router
 
 app = FastAPI(title="AERION Mission API", version="0.1.0")
+app.include_router(image_router)
 app.add_middleware(CORSMiddleware, allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?",
                    allow_methods=["*"], allow_headers=["*"])
 class RunRequest(BaseModel):

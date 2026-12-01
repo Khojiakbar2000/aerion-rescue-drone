@@ -1,4 +1,4 @@
-export type MissionRecord={id:string;date:string;mode:string;video:string;candidates:number;dateSource:string};
+export type MissionRecord={id:string;date:string;mode:string;video:string;candidates:number;dateSource:string;kind?:'image'|'video'};
 export function summarizeActivity(records:MissionRecord[],now=new Date(),length=365){
  const today=now.toISOString().slice(0,10);const end=new Date(`${today}T00:00:00Z`).getTime();const start=end-(length-1)*86400000;const seen=new Set<string>();
  const days=Array.from({length},(_,i)=>({date:new Date(start+i*86400000).toISOString().slice(0,10),missions:[] as MissionRecord[],count:0,candidates:0}));const byDate=new Map(days.map(d=>[d.date,d]));
