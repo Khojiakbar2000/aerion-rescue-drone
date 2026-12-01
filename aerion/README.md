@@ -128,3 +128,49 @@ An optional “Preview full calendar” toggle shows a clearly labeled, nearly f
 Deploy the `aerion/web` directory. The hosted application is explicitly a read-only replay of the licensed footage and actual saved inference results. It serves video, overlays, comparison, prepared evidence, reports, activity and the 3D presentation without connecting to a visitor's localhost. Fresh uploads and YOLO inference remain in the native FastAPI app; the hosted controls are disabled when no inference backend is configured. `NEXT_PUBLIC_API_URL` can point to a separately hosted HTTPS FastAPI backend, which must allow the site's origin through CORS.
 
 Prepare the replay using `aerion/api/.venv/bin/python aerion/web/scripts/prepare_replay.py` from the repo root. This copies only licensed footage, saved results, actual-record activity metadata and evidence screenshots; it does not run inference. The frontend prebuild checks that the video hash matches the saved analysis. Vercel bundles `web/data` via Next.js output tracing. Local development continues to use the existing FastAPI endpoints and current local records. The deployed activity history is a publication snapshot, not a synchronized mission database.
+
+## Camera and single-image analysis
+
+Open **Camera & images** in the workspace, or visit `/camera`. There is no native iOS or Android app in this repository. This responsive feature is the mobile implementation; a future native camera can send its JPEG/PNG/WebP capture to the same FastAPI contract.
+
+Camera permission is requested only after **Open camera** or **Use camera**. Desktop webcams and mobile browser cameras are supported through `getUserMedia`; switching is available when the browser exposes multiple video devices. Tracks stop after capture, when closing the camera, hiding the page, or navigating away. Use HTTPS on phones (localhost is allowed on the desktop). Gallery upload remains available if camera access is denied, unsupported, or busy.
+
+Run both local servers above. The web server proxies `/api/vision/*` to FastAPI at `http://127.0.0.1:8000`. For a remote backend, set server-side `AERION_API_URL=https://your-fastapi-host` before starting Next.js. `NEXT_PUBLIC_API_URL` is also accepted when it is an absolute backend URL. Published replay hosting alone cannot perform new inference; the camera page reports an actionable backend error. Host FastAPI with persistent writable `aerion/artifacts/` storage. As with the existing mission API, this is a single-operator application; add access control before exposing private mission evidence publicly.
+
+### Shared web / native API contract
+
+All coordinates use `xyxy` pixels in the **orientation-corrected original**, with `(0,0)` at the top left, x increasing rightward and y increasing downward. Confidence is a number from 0 to 1. Results contain no invented location, simulated telemetry, temporal confirmation, or survivor status.
+
+- `POST /api/images/analyze`: multipart `file` (JPG/JPEG, PNG, WebP), `mode` (`standard` default or `enhanced`), `confidence` (0.05–0.95, default 0.25).
+- Response: `schema_version`, `image_id`, `filename`, `created_at` (UTC ISO timestamp), `mode`, `device`, `width`, `height`, `inference_width`, `inference_height`, `inference_ms`, `person_count`, `detections: [{id, label: "person", x1, y1, x2, y2, confidence}]`, `original_url`, `annotated_url`, `saved_to_mission`, `geolocation: null`, and `notice`.
+- `GET /api/images/{image_id}/original` and `/annotated`: orientation-corrected JPEG evidence. The browser supports toggling between these and downloading both.
+- `POST /api/images/{image_id}/save`: idempotently adds an analysis to mission history.
+- `GET /api/images`: saved image analyses, newest first. `/camera` provides reopenable image history. Saved photos also contribute to the existing local Platform Overview activity calendar, where image detections are distinguished from video tracks.
+- Errors use `{ "detail": "human-readable message" }`: 400 corrupt/empty image, 413 size limit, 415 unsupported format/animation, 422 invalid settings, 404 missing record, 503 unavailable backend/model, 500 inference/storage failure.
+
+Uploads are limited to 20 MiB and 24 million decoded pixels. EXIF orientation is applied before analysis and stripped from saved JPEGs. Transparent areas are composited onto a light background. Animated files are rejected. Original pixel dimensions are retained for evidence; an inference copy is limited to a 3072 px long edge and boxes are scaled back to the original. Smaller images are not resized before the existing model's preprocessing. Camera captures use JPEG quality 0.95. The app does not silently recompress uploaded files in the browser; oversized files receive a clear error to protect memory and distant-person detail. Pillow was already an Ultralytics dependency and is now explicit; no additional inference framework is introduced.
+
+Image and video analysis share one lazily cached YOLO model per backend process. Inference is serialized to prevent concurrent GPU/model use and duplicate model loads. Run one FastAPI worker on an 8 GB M1. Enhanced images reuse overlapping tiles and duplicate merging; temporal tracking is reserved for video. Source JPEGs, annotated JPEGs, and draft analysis JSON are stored in the existing ignored artifacts directory; **Save to mission history** marks the JSON as saved. Draft artifacts remain on disk for retry/review and can be removed manually when no longer needed. They are not committed.
+
+### Verification
+
+```bash
+cd aerion/api
+.venv/bin/python -m unittest discover -s tests -v
+cd ../web
+npm run build
+# Node 22+ supports the existing TypeScript activity tests directly:
+node --test tests/activity.test.mjs
+```
+
+Browser verification uses Playwright with installed Chrome and a simulated camera, plus real FastAPI inference on a clean source frame. It covers permission-on-demand, capture, track release, gallery preview, results, box toggling, mission save/reopen, and a 390 px viewport. Physical camera selection and OS permission dialogs still need a manual check on the target phone/webcam. Bounding-box transformation is regression-tested; this is not a new benchmark or a claim of rescue accuracy.
+
+To repeat the browser check with Playwright available (it is test tooling, not a runtime dependency):
+
+```bash
+cd aerion/web
+AERION_TEST_IMAGE=/absolute/path/to/clean-photo-with-people.jpg \
+  node scripts/verify-camera.cjs
+```
+
+Optional variables: `PLAYWRIGHT_MODULE` points to an external Playwright installation; `CHROME_PATH` selects Chrome; `AERION_TEST_URL` selects the running web server; `AERION_SCREENSHOT_DIR` saves a mobile screenshot. Set `AERION_TEST_ARTIFACTS` to this checkout's absolute `aerion/artifacts` path to remove only the image generated by the test after it finishes. Without it the test analysis remains in local history. The test intentionally uses a simulated camera and requires real inference to detect at least one person in the supplied image.

@@ -5,6 +5,8 @@ import math
 import os
 import time
 import uuid
+from functools import lru_cache, wraps
+from threading import RLock
 from collections import defaultdict, deque
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -26,6 +28,20 @@ MODEL_PATH = ROOT / "models" / "yolo" / "yolo26n.pt"
 STANDARD_IMGSZ = 640
 ENHANCED_TILE_SIZE = 896
 ENHANCED_IMGSZ = 640
+INFERENCE_LOCK = RLock()
+
+
+def serialized_inference(function):
+    @wraps(function)
+    def wrapped(*args, **kwargs):
+        with INFERENCE_LOCK:
+            return function(*args, **kwargs)
+    return wrapped
+
+
+@lru_cache(maxsize=1)
+def get_pipeline():
+    return RescuePipeline()
 
 
 @dataclass
@@ -164,6 +180,7 @@ class RescuePipeline:
             return []
         return [Detection(*map(float, box.xyxy[0].tolist()), float(box.conf[0])) for box in result.boxes]
 
+    @serialized_inference
     def detect(self, frame: np.ndarray, mode: str = "enhanced", confidence: float = 0.25,
                telemetry: dict[str, Any] | None = None, tracker: ByteTrack | None = None,
                temporal: TemporalConfidence | None = None, tile_size: int = ENHANCED_TILE_SIZE,
@@ -364,7 +381,8 @@ def _video_provenance(path: Path) -> dict[str, str]:
 
 
 def process_video(mode: str = "enhanced", stride: int = 3, confidence: float = 0.25) -> dict[str, Any]:
-    pipeline = RescuePipeline()
+    with INFERENCE_LOCK:
+        pipeline = get_pipeline()
     path = _video_path()
     capture = cv2.VideoCapture(str(path))
     if not capture.isOpened():
