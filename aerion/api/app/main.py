@@ -50,7 +50,7 @@ def video() -> FileResponse:
 
 
 @app.post("/api/video/upload")
-async def upload_video(file: UploadFile = File(...)) -> dict[str, str]:
+async def upload_video(file: UploadFile = File(...)) -> dict[str, Any]:
     if not file.filename or Path(file.filename).suffix.lower() not in {".mp4", ".mov", ".m4v"}:
         raise HTTPException(400, "Upload an MP4 or MOV aerial clip")
     target = pipeline.MEDIA / "search.mp4"

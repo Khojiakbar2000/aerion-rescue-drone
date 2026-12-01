@@ -1,11 +1,22 @@
 import unittest
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app import pipeline
 
 
 class ApiTests(unittest.TestCase):
+    def test_upload_returns_numeric_size_without_response_validation_failure(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(pipeline, 'MEDIA', Path(directory)):
+            response = self.client.post('/api/video/upload', files={'file': ('clip.mp4', b'upload-regression', 'video/mp4')})
+            self.assertEqual(response.status_code, 200, response.text)
+            self.assertEqual(response.json()['size_bytes'], len(b'upload-regression'))
+            self.assertEqual((Path(directory) / 'search.mp4').read_bytes(), b'upload-regression')
+
     @classmethod
     def setUpClass(cls):
         cls.client = TestClient(app)
